@@ -52,14 +52,13 @@ export default function KannadaTalkMode({ onBackToHome }) {
   const [messages, setMessages] = useState([
     {
       role: "model",
-      text: `**ನಮಸ್ಕಾರ! Welcome! नमस्ते!** 🙏
+      text: `**ನಮಸ್ಕಾರ!** 🙏 (*Namaskāra!*)
 
-ನಾನು ನಿಮ್ಮ **Multilingual Voice Partner**. 
+ನಾನು ನಿಮ್ಮ **ಕನ್ನಡ ಸಂಭಾಷಣೆ ಸ್ನೇಹಿತ (Kannada Voice Partner)**. 
 
-Speak freely in **Kannada, English, Hindi**, or mix them naturally (Kanglish):
-- 🎙️ Click **"Start Hands-Free Session"** to talk without pressing buttons.
-- 🌐 The AI will automatically detect your language and reply in the same language!
-- 🎧 Audio speech synthesis plays automatically in the matched accent.`,
+ನೀವು ಯಾವುದೇ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿದರೂ (ಕನ್ನಡ, English, ಅಥವಾ हिंदी), ನಾನು **ಕನ್ನಡದಲ್ಲೇ ಉತ್ತರಿಸುತ್ತೇನೆ**:
+- 🎙️ ಕೆಳಗಿರುವ **"Start Hands-Free Session"** ಕ್ಲಿಕ್ ಮಾಡಿ ಮುಕ್ತವಾಗಿ ಮಾತನಾಡಿ.
+- 🔊 AI ನೈಸರ್ಗಿಕ ಕನ್ನಡ ಧ್ವನಿಯಲ್ಲಿ ನಿಮಗೆ ನೇರವಾಗಿ ಉತ್ತರಿಸುತ್ತದೆ!`,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },
   ]);
@@ -106,13 +105,13 @@ Speak freely in **Kannada, English, Hindi**, or mix them naturally (Kanglish):
     const cleanText = cleanMarkdownForAudio(text);
     if (!cleanText) return;
 
-    const detectedLang = detectLanguageFromText(cleanText);
+    // AI strictly speaks in authentic Kannada
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = detectedLang;
-    utterance.rate = detectedLang === "kn-IN" ? 0.95 : 1.0;
+    utterance.lang = "kn-IN";
+    utterance.rate = 0.95;
 
     const voices = window.speechSynthesis.getVoices();
-    const matchingVoice = voices.find((v) => v.lang.startsWith(detectedLang.slice(0, 2)));
+    const matchingVoice = voices.find((v) => v.lang.startsWith("kn") || v.lang.includes("kn-IN"));
     if (matchingVoice) {
       utterance.voice = matchingVoice;
     }
@@ -264,18 +263,14 @@ Speak freely in **Kannada, English, Hindi**, or mix them naturally (Kanglish):
         .filter((_, idx) => idx > 0)
         .map((m) => ({ role: m.role, text: m.text }));
 
-      const conversationPrompt = `[Talk with AI Voice Session - Automatic Language Detection]:
+    const conversationPrompt = `[Talk with AI Voice Session - Respond in Kannada Only]:
 The user said: "${spokenText}"
 
 CRITICAL INSTRUCTIONS:
-1. Automatically detect the language the user is speaking in (Kannada, English, Hindi, or mixed Kanglish).
-2. If the user speaks Kannada, reply naturally in Kannada.
-3. If the user speaks English, reply naturally in English.
-4. If the user speaks Hindi, reply naturally in Hindi.
-5. If the user uses code-switching or mixed language (e.g., Kannada + English), match their natural conversational flow.
-6. DO NOT translate the user's message into Kannada before answering.
-7. DO NOT unnecessarily translate your response into another language unless requested.
-8. Understand the user's meaning and respond directly, naturally, and conversationally in 2-3 concise sentences.`;
+1. Understand whatever language the user speaks in (Kannada, English, Hindi, or mixed language).
+2. Regardless of what language the user speaks in, you MUST ALWAYS respond in pure, natural, conversational KANNADA ONLY (in authentic Kannada script).
+3. Do NOT reply in English or Hindi.
+4. Keep the reply friendly, engaging, and conversational in 2-3 short sentences.`;
 
       const apiBase = import.meta.env.VITE_API_URL || "";
       const res = await fetch(`${apiBase}/api/chat`, {
@@ -416,7 +411,7 @@ CRITICAL INSTRUCTIONS:
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <h1 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#4a4a4a", margin: 0 }}>
-                Talk with AI (ಕನ್ನಡ • English • हिंदी)
+                Talk with AI (ಕನ್ನಡ ಸಂಭಾಷಣೆ)
               </h1>
               <span
                 style={{
@@ -429,11 +424,11 @@ CRITICAL INSTRUCTIONS:
                   fontWeight: 600,
                 }}
               >
-                Auto Detect
+                Kannada Only Reply
               </span>
             </div>
             <p style={{ fontSize: "0.76rem", color: "#6d8196", margin: 0 }}>
-              Hands-free voice with continuous language detection and natural spoken reply
+              Speak in any language — AI understands and replies purely in Kannada
             </p>
           </div>
         </div>
