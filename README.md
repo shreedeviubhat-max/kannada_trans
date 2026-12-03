@@ -103,13 +103,6 @@ Create a `.env` file in the root directory:
 ```bash
 cp .env.example .env
 ```
-Add your configuration in `.env`:
-```env
-GEMINI_API_KEY=your_actual_gemini_api_key_here
-PORT=5000
-GEMINI_MODEL=gemini-2.5-flash
-VITE_API_URL=http://localhost:5000
-```
 
 ### 3. Install Dependencies & Run
 ```bash
