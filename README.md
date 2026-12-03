@@ -9,9 +9,6 @@ An intelligent, culturally grounded multimodal web application for **learning, t
 ## 🔗 Project Links
 
 - **GitHub Repository:** [github.com/shreedeviubhat-max/kannada_trans](https://github.com/shreedeviubhat-max/kannada_trans)
-- **Live Backend API (Render):** [backend1-904f.onrender.com/api/health](https://backend1-904f.onrender.com/api/health)
-- **Frontend Deployment (Vercel):** Deploy the `client/` directory on Vercel with `VITE_API_URL=https://backend1-904f.onrender.com`
-
 ---
 
 ## ✨ Key Features
@@ -43,11 +40,23 @@ An intelligent, culturally grounded multimodal web application for **learning, t
 
 ## 🛠️ Languages & Tech Stack Used
 
+<p align="left">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-Glassmorphism-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/Vercel-Frontend-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Render-Backend-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render" />
+</p>
+
 - **Languages:** JavaScript (ES6+), HTML5, CSS3, Kannada Unicode (`Noto Sans Kannada`)
 - **Frontend:** React 18, Vite, Lucide React Icons, React Markdown, Canvas Confetti, Glassmorphism UI
 - **Backend:** Node.js, Express.js, CORS, Dotenv
 - **AI & Speech:** Google Gemini API (`@google/generative-ai`), Server-Sent Events (SSE) Streaming, Web Speech API (`SpeechRecognition` & `SpeechSynthesis`)
-- **Hosting:** Vercel (Frontend) & Render (Backend)
 
 ---
 
@@ -107,4 +116,4 @@ VITE_API_URL=http://localhost:5000
 npm run install:all
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+Open `https://client-eight-sepia-29.vercel.app/` in your browser.
