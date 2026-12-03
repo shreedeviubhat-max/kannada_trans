@@ -98,15 +98,5 @@ kannada_trans/
 - Node.js (v18+)
 - A Google Gemini API Key from [Google AI Studio](https://aistudio.google.com/)
 
-### 2. Setup Environment
-Create a `.env` file in the root directory:
-```bash
-cp .env.example .env
-```
 
-### 3. Install Dependencies & Run
-```bash
-npm run install:all
-npm run dev
-```
 Open `https://client-eight-sepia-29.vercel.app/` in your browser.
