@@ -274,13 +274,12 @@ export default function ChatboxMode({ onBackToHome }) {
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#f4f6f8",
+        backgroundColor: "#f0fdfa", // Teal + Mint canvas
         backgroundImage: `
-          radial-gradient(at 10% 15%, rgba(109, 129, 150, 0.22) 0px, transparent 55%),
-          radial-gradient(at 85% 85%, rgba(255, 255, 227, 0.7) 0px, transparent 50%),
-          radial-gradient(at 50% 50%, rgba(203, 203, 203, 0.2) 0px, transparent 60%)
+          radial-gradient(at 10% 15%, rgba(20, 184, 166, 0.2) 0px, transparent 55%),
+          radial-gradient(at 85% 85%, rgba(167, 243, 208, 0.45) 0px, transparent 50%)
         `,
-        color: "#4a4a4a",
+        color: "#134e4a",
         display: "flex",
         flexDirection: "column",
         width: "100%",
@@ -290,11 +289,11 @@ export default function ChatboxMode({ onBackToHome }) {
       {/* Refined Glass Top Navigation Bar */}
       <header
         style={{
-          background: "rgba(255, 255, 255, 0.75)",
+          background: "rgba(255, 255, 255, 0.78)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
-          borderBottom: "1px solid rgba(203, 203, 203, 0.4)",
-          padding: "14px 28px",
+          borderBottom: "1px solid rgba(13, 148, 136, 0.2)",
+          padding: "16px 28px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -307,16 +306,16 @@ export default function ChatboxMode({ onBackToHome }) {
           <button
             onClick={onBackToHome}
             style={{
-              background: "rgba(255, 255, 255, 0.8)",
-              border: "1px solid #cbcbcb",
-              color: "#4a4a4a",
-              padding: "7px 12px",
+              background: "rgba(255, 255, 255, 0.85)",
+              border: "1px solid rgba(13, 148, 136, 0.3)",
+              color: "#134e4a",
+              padding: "8px 14px",
               borderRadius: "8px",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               gap: "6px",
-              fontSize: "0.85rem",
+              fontSize: "16px",
               fontWeight: "600",
             }}
           >
@@ -325,7 +324,7 @@ export default function ChatboxMode({ onBackToHome }) {
           </button>
 
           <div>
-            <h1 style={{ fontSize: "1.1rem", fontWeight: "700", color: "#4a4a4a", margin: 0 }}>
+            <h1 style={{ fontSize: "26px", fontWeight: "700", color: "#134e4a", margin: 0 }}>
               AI Chat Booth & Bhashantara
             </h1>
           </div>
@@ -336,8 +335,8 @@ export default function ChatboxMode({ onBackToHome }) {
           <div
             style={{
               display: "flex",
-              background: "rgba(255, 255, 255, 0.85)",
-              border: "1px solid #cbcbcb",
+              background: "rgba(204, 251, 241, 0.55)",
+              border: "1px solid rgba(13, 148, 136, 0.25)",
               borderRadius: "10px",
               padding: "3px",
             }}
@@ -345,12 +344,12 @@ export default function ChatboxMode({ onBackToHome }) {
             <button
               onClick={() => setActiveMode("chat")}
               style={{
-                background: activeMode === "chat" ? "#6d8196" : "transparent",
-                color: activeMode === "chat" ? "#ffffe3" : "#4a4a4a",
+                background: activeMode === "chat" ? "#0d9488" : "transparent",
+                color: activeMode === "chat" ? "#ffffff" : "#134e4a",
                 border: "none",
                 borderRadius: "8px",
-                padding: "6px 14px",
-                fontSize: "0.82rem",
+                padding: "7px 14px",
+                fontSize: "15px",
                 fontWeight: "600",
                 cursor: "pointer",
                 display: "flex",
@@ -359,19 +358,19 @@ export default function ChatboxMode({ onBackToHome }) {
                 transition: "all 0.15s ease",
               }}
             >
-              <Bot size={15} />
+              <Bot size={16} />
               <span>AI Chat Booth</span>
             </button>
 
             <button
               onClick={() => setActiveMode("translate")}
               style={{
-                background: activeMode === "translate" ? "#6d8196" : "transparent",
-                color: activeMode === "translate" ? "#ffffe3" : "#4a4a4a",
+                background: activeMode === "translate" ? "#0d9488" : "transparent",
+                color: activeMode === "translate" ? "#ffffff" : "#134e4a",
                 border: "none",
                 borderRadius: "8px",
-                padding: "6px 14px",
-                fontSize: "0.82rem",
+                padding: "7px 14px",
+                fontSize: "15px",
                 fontWeight: "600",
                 cursor: "pointer",
                 display: "flex",
@@ -380,7 +379,7 @@ export default function ChatboxMode({ onBackToHome }) {
                 transition: "all 0.15s ease",
               }}
             >
-              <Languages size={15} />
+              <Languages size={16} />
               <span>Direct Translate</span>
             </button>
           </div>
@@ -389,12 +388,12 @@ export default function ChatboxMode({ onBackToHome }) {
             onClick={() => setMessages([messages[0]])}
             title="Clear session"
             style={{
-              background: "rgba(255, 255, 255, 0.6)",
-              border: "1px solid #cbcbcb",
-              color: "#4a4a4a",
-              padding: "8px",
+              background: "rgba(255, 255, 255, 0.7)",
+              border: "1px solid rgba(13, 148, 136, 0.3)",
+              color: "#134e4a",
+              padding: "9px",
               cursor: "pointer",
-              borderRadius: "6px",
+              borderRadius: "8px",
               display: "flex",
               alignItems: "center",
             }}

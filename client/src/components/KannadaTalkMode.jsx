@@ -351,13 +351,12 @@ CRITICAL INSTRUCTIONS:
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#f4f6f8",
+        backgroundColor: "#0f172a", // Midnight + Electric Blue theme
         backgroundImage: `
-          radial-gradient(at 15% 20%, rgba(109, 129, 150, 0.2) 0px, transparent 55%),
-          radial-gradient(at 85% 80%, rgba(255, 255, 227, 0.7) 0px, transparent 50%),
-          radial-gradient(at 50% 50%, rgba(203, 203, 203, 0.25) 0px, transparent 60%)
+          radial-gradient(at 15% 20%, rgba(37, 99, 235, 0.28) 0px, transparent 55%),
+          radial-gradient(at 85% 80%, rgba(56, 189, 248, 0.16) 0px, transparent 50%)
         `,
-        color: "#4a4a4a",
+        color: "#f8fafc",
         display: "flex",
         flexDirection: "column",
         width: "100%",
@@ -367,10 +366,10 @@ CRITICAL INSTRUCTIONS:
       {/* Top Glass Navigation */}
       <header
         style={{
-          background: "rgba(255, 255, 255, 0.75)",
+          background: "rgba(15, 23, 42, 0.78)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
-          borderBottom: "1px solid rgba(203, 203, 203, 0.4)",
+          borderBottom: "1px solid rgba(59, 130, 246, 0.3)",
           padding: "16px 28px",
           display: "flex",
           alignItems: "center",
@@ -391,16 +390,16 @@ CRITICAL INSTRUCTIONS:
               onBackToHome();
             }}
             style={{
-              background: "rgba(255, 255, 255, 0.8)",
-              border: "1px solid #cbcbcb",
-              color: "#4a4a4a",
+              background: "rgba(30, 41, 59, 0.85)",
+              border: "1px solid rgba(59, 130, 246, 0.4)",
+              color: "#e2e8f0",
               padding: "8px 14px",
               borderRadius: "8px",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               gap: "6px",
-              fontSize: "0.85rem",
+              fontSize: "16px",
               fontWeight: 500,
             }}
           >
@@ -410,15 +409,15 @@ CRITICAL INSTRUCTIONS:
 
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <h1 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#4a4a4a", margin: 0 }}>
+              <h1 style={{ fontSize: "26px", fontWeight: 700, color: "#f8fafc", margin: 0 }}>
                 Talk with AI (ಕನ್ನಡ ಸಂಭಾಷಣೆ)
               </h1>
               <span
                 style={{
-                  fontSize: "0.72rem",
-                  color: "#6d8196",
-                  background: "rgba(255, 255, 227, 0.8)",
-                  border: "1px solid rgba(203, 203, 203, 0.4)",
+                  fontSize: "14px",
+                  color: "#93c5fd",
+                  background: "rgba(37, 99, 235, 0.25)",
+                  border: "1px solid rgba(59, 130, 246, 0.4)",
                   padding: "2px 8px",
                   borderRadius: "4px",
                   fontWeight: 600,
@@ -427,7 +426,7 @@ CRITICAL INSTRUCTIONS:
                 Kannada Only Reply
               </span>
             </div>
-            <p style={{ fontSize: "0.76rem", color: "#6d8196", margin: 0 }}>
+            <p style={{ fontSize: "15px", color: "#94a3b8", margin: 0 }}>
               Speak in any language — AI understands and replies purely in Kannada
             </p>
           </div>
