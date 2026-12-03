@@ -1,55 +1,83 @@
-# ಕಲಿ ಕನ್ನಡ, ನಲಿ ಕನ್ನಡದಿ (Kali Kannada) 🌺
+# ಕಲಿ ಕನ್ನಡ, ನಲಿ ಕನ್ನಡದಿ (Kali Kannada AI)
 
-An expert, friendly, and culturally grounded AI companion dedicated to helping users learn, translate, and interact with the Kannada language.
+> **"ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ, ಸಿರಿಗನ್ನಡಂ ಬಾಳ್ಗೆ"**
 
-Built with **Google Gemini**, **Node.js/Express (Vercel Serverless)**, and **React + Vite**.
+An intelligent, culturally grounded multimodal web application for **learning, translating, playing, and speaking Kannada**—powered by **Google Gemini**, **React + Vite**, and **Node.js + Express**.
 
 ---
 
-## 🌟 Core Features
+## 🔗 Project Links
 
-1. **Bilingual Translation (Kannada ⇄ English):**
-   - High-fidelity natural translations.
-   - Every Kannada response includes **Kannada script**, **Romanized transliteration (IAST)**, and **English translation**.
-   - Contextual and cultural nuance explanations for idioms and proverbs (*ಗಾದೆ ಮಾತುಗಳು*).
+- **GitHub Repository:** [github.com/shreedeviubhat-max/kannada_trans](https://github.com/shreedeviubhat-max/kannada_trans)
+- **Live Backend API (Render):** [backend1-904f.onrender.com/api/health](https://backend1-904f.onrender.com/api/health)
+- **Frontend Deployment (Vercel):** Deploy the `client/` directory on Vercel with `VITE_API_URL=https://backend1-904f.onrender.com`
 
-2. **Interactive Kannada Learning:**
-   - Sentence structure breakdowns (SOV vs SVO).
-   - Verb conjugations and case suffixes (*ವಿಭಕ್ತಿ ಪ್ರತ್ಯಯಗಳು - Vibhakti Pratyayagalu*).
-   - Everyday conversational phrases for shopping, auto rickshaws, and greetings.
+---
 
-3. **Kannada Language Games:**
-   - **ಪದ ಜೋಡಣೆ (Word Unscramble):** Solve jumbled letters to test vocabulary.
-   - **ಗಾದೆ ಮಾತು (Guess the Proverb / Idiom):** Discover traditional wisdom.
-   - **ಖಾಲಿ ಜಾಗ ತುಂಬಿ (Fill in the Blanks):** Interactive grammar practice with dynamic scoring and confetti celebration!
+## ✨ Key Features
 
-4. **Multimodal Inputs (Images & Voice):**
-   - **Image OCR & Translation:** Upload street signboards, restaurant menus, book pages, or newspaper clippings for instant transcription and explanation.
-   - **Voice Input:** Built-in Speech-to-Text with one-click toggling between Kannada (`kn-IN`) and English (`en-IN`).
-   - **Text-to-Speech:** Listen to spoken pronunciation directly in the chat.
+1. **Welcome & Animated Splash Experience**
+   - Custom **Kannada AI** brand logo on the Welcome Screen (`Lavender + Deep Blue` glassmorphism).
+   - Smooth 2-second **Red, Green, Yellow, Blue** bouncing-dots transition leading into the Main Dashboard.
+
+2. **AI Chat Booth & Direct Translate (`Teal + Mint`)**
+   - **AI Chat Booth:** Ask questions, practice grammar, or explore Karnataka's culture in Kannada or English with fast streaming responses.
+   - **Direct Translate (ಭಾಷಾಂತರ):** Instant, clean Kannada-only translations without unnecessary paragraphs.
+   - **Multimodal Support:** Upload images, camera photos (street signs/menus), or documents, plus voice-to-text input and audio pronunciation.
+
+3. **Play Games (`Peach + Coral`)**
+   - **1,000+ Questions per Block** with endless practice (no remaining question counters):
+     - **Sentence Builder:** Arrange jumbled Kannada words into proper SOV sentence structures.
+     - **Word Discovery:** Tap letter tiles to uncover hidden Kannada vocabulary.
+     - **Karnataka Trivia & Grammar:** Challenging multiple-choice questions on Karnataka history, literature, Jnanpith awardees, and grammar (*ಸಂಧಿ, ಸಮಾಸ*).
+
+4. **Learn Kannada — Daily Challenge (`Sage Green + Cream`)**
+   - **10 Daily Problems** tied to your calendar date, featuring Kannada riddles (*ಒಗಟು*), proverb completions (*ಗಾದೆ*), situation-to-proverb matching (*ಸನ್ನಿವೇಶ*), and moral stories (*ನೀತಿ*).
+   - **24-Hour Countdown Timer:** Automatically unlocks the next day's 10 challenges at midnight.
+
+5. **Hands-Free Talk with AI (`Midnight + Electric Blue`)**
+   - Continuous **Voice Activity Detection (VAD)** and automatic end-of-turn silence detection (~1.3s)—no need to press Send for every turn.
+   - **Speak in Any Language, AI Replies Strictly in Kannada:** Speak in English, Hindi, Kannada, or mixed Kanglish; the AI understands your intent and responds naturally in authentic spoken Kannada (`kn-IN`) with barge-in interrupt support.
+
+---
+
+## 🛠️ Languages & Tech Stack Used
+
+- **Languages:** JavaScript (ES6+), HTML5, CSS3, Kannada Unicode (`Noto Sans Kannada`)
+- **Frontend:** React 18, Vite, Lucide React Icons, React Markdown, Canvas Confetti, Glassmorphism UI
+- **Backend:** Node.js, Express.js, CORS, Dotenv
+- **AI & Speech:** Google Gemini API (`@google/generative-ai`), Server-Sent Events (SSE) Streaming, Web Speech API (`SpeechRecognition` & `SpeechSynthesis`)
+- **Hosting:** Vercel (Frontend) & Render (Backend)
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-kali-kannada/
+kannada_trans/
 ├── api/
-│   └── index.js              # Express backend entry point for Vercel serverless
+│   └── index.js                       # Express backend, Gemini integration & SSE streaming
 ├── client/
+│   ├── public/
+│   │   └── logo.jpg                   # Kannada AI brand logo
 │   ├── src/
 │   │   ├── components/
-│   │   │   └── ChatInterface.jsx   # Interactive chat, voice & image component
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │   └── index.css         # Karnataka-themed responsive styles
-│   ├── index.html
+│   │   │   ├── LandingScreen.jsx      # Welcome page (Lavender + Deep Blue)
+│   │   │   ├── BouncingDotsSplash.jsx # 2s Red/Green/Yellow/Blue bouncing dots loader
+│   │   │   ├── MainDashboard.jsx      # 4-pathway glassmorphic dashboard
+│   │   │   ├── ChatboxMode.jsx        # AI Chat Booth & Direct Translate (Teal + Mint)
+│   │   │   ├── GamesMode.jsx          # 1000+ questions per block (Peach + Coral)
+│   │   │   ├── DailyLearnMode.jsx     # 10 daily problems & 24h timer (Sage + Cream)
+│   │   │   └── KannadaTalkMode.jsx    # Hands-free Kannada voice AI (Midnight + Blue)
+│   │   ├── data/
+│   │   │   ├── dailyBank.js           # Daily riddles, proverbs & moral stories
+│   │   │   └── gamesQuestions1000.js  # 1,000-question generator for all 3 game modes
+│   │   ├── App.jsx                    # Application routing
+│   │   └── index.css                  # Typography scale & glassmorphism styles
 │   ├── package.json
-│   └── vite.config.js        # Vite build & development proxy setup
-├── .env.example              # Environment variables template
-├── .gitignore
-├── package.json              # Root package.json for build orchestration & backend
-├── vercel.json               # Serverless routing configuration for Vercel
+│   └── vite.config.js
+├── .env.example
+├── package.json
 └── README.md
 ```
 
@@ -66,37 +94,17 @@ Create a `.env` file in the root directory:
 ```bash
 cp .env.example .env
 ```
-Add your Gemini API Key in `.env`:
+Add your configuration in `.env`:
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key_here
 PORT=5000
 GEMINI_MODEL=gemini-2.5-flash
+VITE_API_URL=http://localhost:5000
 ```
 
-### 3. Install Dependencies
+### 3. Install Dependencies & Run
 ```bash
 npm run install:all
-```
-
-### 4. Run Development Servers
-```bash
 npm run dev
 ```
-
 Open `http://localhost:5173` in your browser.
-
----
-
-## ☁️ Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Import the project in [Vercel](https://vercel.com).
-3. In **Settings -> Environment Variables**, add:
-   - `GEMINI_API_KEY`: Your Gemini API key
-   - `GEMINI_MODEL`: `gemini-2.5-flash`
-4. Deploy!
-
----
-
-## 📜 License
-MIT License • "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ, ಸಿರಿಗನ್ನಡಂ ಬಾಳ್ಗೆ"
